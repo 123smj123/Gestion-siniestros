@@ -14,10 +14,10 @@ import siniestros.util.VariablesProceso;
 
 public class EnviarCorreoHandler implements ExternalTaskHandler {
 	
-	private static final String HOST = "smtp.gmail.com";
-	private final String REMITENTE = Config.get(MAIL_REMITENTE);
-	private final String PASSWORD_APP = Config.get(MAIL_PASSWORD);
-	private static final Integer PORT = 465;
+	private final String HOST = "smtp.gmail.com";
+	private final String REMITENTE = Config.get("MAIL_REMITENTE");
+	private final String PASSWORD_APP = Config.get("MAIL_PASSWORD");
+	private final Integer PORT = 465;
 
 	@Override
 	public void execute(ExternalTask externalTask, ExternalTaskService externalTaskService) {
