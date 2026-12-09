@@ -1,0 +1,28 @@
+{
+  "components": [
+    {
+      "type": "text",
+      "text": "# Representación de la aseguradora",
+      "id": "form_judicial_representacion_0"
+    },
+    {
+      "label": "Resumen de la actuación",
+      "type": "textarea",
+      "key": "resumenVista",
+      "validate": {
+        "required": true,
+        "minLength": 10
+      },
+      "id": "form_judicial_representacion_1"
+    }
+  ],
+  "type": "default",
+  "id": "form_judicial_representacion",
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.x"
+  },
+  "schemaVersion": 16
+}

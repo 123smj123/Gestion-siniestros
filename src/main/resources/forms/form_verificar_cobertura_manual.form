@@ -1,0 +1,70 @@
+{
+  "components": [
+    {
+      "type": "text",
+      "text": "# Verificación manual de cobertura\nFalló la comprobación automática; consulte la póliza.",
+      "id": "form_verificar_cobertura_manual_0"
+    },
+    {
+      "label": "¿Póliza vigente?",
+      "type": "radio",
+      "key": "vigente",
+      "values": [
+        {
+          "label": "Sí",
+          "value": "SI"
+        },
+        {
+          "label": "No",
+          "value": "NO"
+        }
+      ],
+      "validate": {
+        "required": true
+      },
+      "id": "form_verificar_cobertura_manual_1"
+    },
+    {
+      "label": "Tipo de cobertura",
+      "type": "select",
+      "key": "tipoCobertura",
+      "values": [
+        {
+          "label": "Terceros",
+          "value": "TERCEROS"
+        },
+        {
+          "label": "Terceros ampliado",
+          "value": "TERCEROS_AMPLIADO"
+        },
+        {
+          "label": "Todo riesgo",
+          "value": "TODO_RIESGO"
+        }
+      ],
+      "validate": {
+        "required": true
+      },
+      "id": "form_verificar_cobertura_manual_2"
+    },
+    {
+      "label": "Días desde el alta de la póliza",
+      "type": "number",
+      "key": "diasDesdeAltaPoliza",
+      "validate": {
+        "required": true,
+        "min": 0
+      },
+      "id": "form_verificar_cobertura_manual_3"
+    }
+  ],
+  "type": "default",
+  "id": "form_verificar_cobertura_manual",
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.x"
+  },
+  "schemaVersion": 16
+}

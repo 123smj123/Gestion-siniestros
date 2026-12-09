@@ -1,0 +1,54 @@
+{
+  "components": [
+    {
+      "text": "# Respuesta asegurado",
+      "type": "text",
+      "layout": {
+        "row": "Row_04tgnt8",
+        "columns": null
+      },
+      "id": "Field_0xi8fv7"
+    },
+    {
+      "text": "Simulación de la respuesta del asegurado a la propuesta de indemnización",
+      "type": "text",
+      "layout": {
+        "row": "Row_05z5rd2",
+        "columns": null
+      },
+      "id": "Field_192r8z5"
+    },
+    {
+      "label": "¿Acepta la propuesta?",
+      "values": [
+        {
+          "label": "Sí, acepto la propuesta",
+          "value": "SI"
+        },
+        {
+          "label": "No, no acepto la propuesta",
+          "value": "NO"
+        }
+      ],
+      "type": "radio",
+      "layout": {
+        "row": "Row_0sq7w7d",
+        "columns": null
+      },
+      "id": "Field_1pwhd3j",
+      "key": "aceptaPropuesta",
+      "validate": {
+        "required": true
+      }
+    }
+  ],
+  "type": "default",
+  "id": "form_respuesta_asegurado",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.53.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

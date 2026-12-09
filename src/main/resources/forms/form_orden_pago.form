@@ -1,0 +1,51 @@
+{
+  "components": [
+    {
+      "text": "# Orden de pago",
+      "type": "text",
+      "id": "form_orden_pago_0"
+    },
+    {
+      "label": "Beneficiario",
+      "values": [
+        {
+          "label": "Taller",
+          "value": "TALLER"
+        },
+        {
+          "label": "Asegurado",
+          "value": "ASEGURADO"
+        },
+        {
+          "label": "Ambos",
+          "value": "AMBOS"
+        }
+      ],
+      "type": "select",
+      "key": "beneficiario",
+      "validate": {
+        "required": true
+      },
+      "id": "form_orden_pago_1"
+    },
+    {
+      "label": "Importe total a pagar al asegurado (€)",
+      "type": "number",
+      "key": "importePago",
+      "validate": {
+        "required": true,
+        "min": 1
+      },
+      "id": "form_orden_pago_2"
+    }
+  ],
+  "type": "default",
+  "id": "form_orden_pago",
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.53.0"
+  },
+  "schemaVersion": 19
+}

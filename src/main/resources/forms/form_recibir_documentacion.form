@@ -1,0 +1,45 @@
+{
+  "components": [
+    {
+      "text": "# Enviar documentación",
+      "type": "text",
+      "layout": {
+        "row": "Row_10t91xr",
+        "columns": null
+      },
+      "id": "Field_0cbbjej"
+    },
+    {
+      "text": "Simulación del envio de la documentación por parte del asegurado",
+      "type": "text",
+      "layout": {
+        "row": "Row_1s880kh",
+        "columns": null
+      },
+      "id": "Field_17frwwa"
+    },
+    {
+      "label": "Documentación adjuntada poor el usuario:",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0lcd0um",
+        "columns": null
+      },
+      "id": "Field_08dmolk",
+      "key": "documentacionAdjunta",
+      "validate": {
+        "required": true
+      },
+      "description": "Indique los documentos que ha adjuntado"
+    }
+  ],
+  "type": "default",
+  "id": "form_recibir_documentacion",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.53.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:camunda="http://camunda.org/schema/1.0/dmn" id="Definitions_Decision_ScoreFraude" name="Score de riesgo de fraude" namespace="http://camunda.org/schema/1.0/dmn">
+  <decision id="Decision_ScoreFraude" name="Score de riesgo de fraude" camunda:historyTimeToLive="P30D">
+    <decisionTable id="DT_Decision_ScoreFraude" hitPolicy="FIRST">
+      <input id="In_Decision_ScoreFraude_0" label="Reclamaciones previas"><inputExpression id="InE_Decision_ScoreFraude_0" typeRef="integer"><text>reclamacionesPrevias</text></inputExpression></input>
+      <input id="In_Decision_ScoreFraude_1" label="Importe estimado"><inputExpression id="InE_Decision_ScoreFraude_1" typeRef="double"><text>importeEstimado</text></inputExpression></input>
+      <input id="In_Decision_ScoreFraude_2" label="Días desde alta de póliza"><inputExpression id="InE_Decision_ScoreFraude_2" typeRef="integer"><text>diasDesdeAltaPoliza</text></inputExpression></input>
+      <output id="Out_Decision_ScoreFraude" label="riesgo" name="riesgo" typeRef="string" />
+      <rule id="R_Decision_ScoreFraude_0"><inputEntry id="IE_Decision_ScoreFraude_0_0"><text>&gt;= 3</text></inputEntry><inputEntry id="IE_Decision_ScoreFraude_0_1"><text>-</text></inputEntry><inputEntry id="IE_Decision_ScoreFraude_0_2"><text>-</text></inputEntry><outputEntry id="OE_Decision_ScoreFraude_0"><text>"ALTO"</text></outputEntry></rule>
+      <rule id="R_Decision_ScoreFraude_1"><inputEntry id="IE_Decision_ScoreFraude_1_0"><text>-</text></inputEntry><inputEntry id="IE_Decision_ScoreFraude_1_1"><text>&gt; 10000</text></inputEntry><inputEntry id="IE_Decision_ScoreFraude_1_2"><text>&lt; 30</text></inputEntry><outputEntry id="OE_Decision_ScoreFraude_1"><text>"ALTO"</text></outputEntry></rule>
+      <rule id="R_Decision_ScoreFraude_2"><inputEntry id="IE_Decision_ScoreFraude_2_0"><text>-</text></inputEntry><inputEntry id="IE_Decision_ScoreFraude_2_1"><text>&gt; 30000</text></inputEntry><inputEntry id="IE_Decision_ScoreFraude_2_2"><text>-</text></inputEntry><outputEntry id="OE_Decision_ScoreFraude_2"><text>"ALTO"</text></outputEntry></rule>
+      <rule id="R_Decision_ScoreFraude_3"><inputEntry id="IE_Decision_ScoreFraude_3_0"><text>-</text></inputEntry><inputEntry id="IE_Decision_ScoreFraude_3_1"><text>-</text></inputEntry><inputEntry id="IE_Decision_ScoreFraude_3_2"><text>-</text></inputEntry><outputEntry id="OE_Decision_ScoreFraude_3"><text>"BAJO"</text></outputEntry></rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI><dmndi:DMNDiagram id="DMNDiagram_Decision_ScoreFraude"><dmndi:DMNShape id="DMNShape_Decision_ScoreFraude" dmnElementRef="Decision_ScoreFraude"><dc:Bounds height="80" width="180" x="150" y="80" /></dmndi:DMNShape></dmndi:DMNDiagram></dmndi:DMNDI>
+</definitions>

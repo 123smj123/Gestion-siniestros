@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:camunda="http://camunda.org/schema/1.0/dmn" id="Definitions_Decision_Reparabilidad" name="Reparabilidad del vehículo" namespace="http://camunda.org/schema/1.0/dmn">
+  <decision id="Decision_Reparabilidad" name="Reparabilidad del vehículo" camunda:historyTimeToLive="P30D">
+    <decisionTable id="DT_Decision_Reparabilidad" hitPolicy="FIRST">
+      <input id="In_Decision_Reparabilidad_0" label="Coste reparación / valor vehículo"><inputExpression id="InE_Decision_Reparabilidad_0" typeRef="double"><text>costeReparacion / valorVehiculo</text></inputExpression></input>
+      <output id="Out_Decision_Reparabilidad" label="reparable" name="reparable" typeRef="boolean" />
+      <rule id="R_Decision_Reparabilidad_0"><inputEntry id="IE_Decision_Reparabilidad_0_0"><text>&lt;= 0.75</text></inputEntry><outputEntry id="OE_Decision_Reparabilidad_0"><text>true</text></outputEntry></rule>
+      <rule id="R_Decision_Reparabilidad_1"><inputEntry id="IE_Decision_Reparabilidad_1_0"><text>&gt; 0.75</text></inputEntry><outputEntry id="OE_Decision_Reparabilidad_1"><text>false</text></outputEntry></rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI><dmndi:DMNDiagram id="DMNDiagram_Decision_Reparabilidad"><dmndi:DMNShape id="DMNShape_Decision_Reparabilidad" dmnElementRef="Decision_Reparabilidad"><dc:Bounds height="80" width="180" x="150" y="80" /></dmndi:DMNShape></dmndi:DMNDiagram></dmndi:DMNDI>
+</definitions>

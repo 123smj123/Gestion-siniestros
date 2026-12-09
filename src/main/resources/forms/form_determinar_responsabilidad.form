@@ -1,0 +1,65 @@
+{
+  "components": [
+    {
+      "type": "text",
+      "text": "# Determinar responsabilidad",
+      "id": "form_determinar_responsabilidad_0"
+    },
+    {
+      "label": "¿El responsable es un tercero?",
+      "type": "radio",
+      "key": "responsableTercero",
+      "values": [
+        {
+          "label": "Sí",
+          "value": "SI"
+        },
+        {
+          "label": "No",
+          "value": "NO"
+        }
+      ],
+      "validate": {
+        "required": true
+      },
+      "id": "form_determinar_responsabilidad_1"
+    },
+    {
+      "label": "¿Información suficiente?",
+      "type": "radio",
+      "key": "informacionSuficiente",
+      "values": [
+        {
+          "label": "Sí",
+          "value": "SI"
+        },
+        {
+          "label": "No",
+          "value": "NO"
+        }
+      ],
+      "validate": {
+        "required": true
+      },
+      "id": "form_determinar_responsabilidad_2"
+    },
+    {
+      "label": "Observaciones",
+      "type": "textarea",
+      "key": "observacionesResponsabilidad",
+      "validate": {
+        "required": false
+      },
+      "id": "form_determinar_responsabilidad_3"
+    }
+  ],
+  "type": "default",
+  "id": "form_determinar_responsabilidad",
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.x"
+  },
+  "schemaVersion": 16
+}

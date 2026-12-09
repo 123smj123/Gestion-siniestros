@@ -1,0 +1,28 @@
+{
+  "components": [
+    {
+      "type": "text",
+      "text": "# Preparar documentación judicial",
+      "id": "form_judicial_documentacion_0"
+    },
+    {
+      "label": "Documentación preparada",
+      "type": "textarea",
+      "key": "documentacionJudicial",
+      "validate": {
+        "required": true,
+        "minLength": 10
+      },
+      "id": "form_judicial_documentacion_1"
+    }
+  ],
+  "type": "default",
+  "id": "form_judicial_documentacion",
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.x"
+  },
+  "schemaVersion": 16
+}

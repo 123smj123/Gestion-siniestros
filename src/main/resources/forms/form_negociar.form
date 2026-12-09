@@ -1,0 +1,50 @@
+{
+  "components": [
+    {
+      "type": "text",
+      "text": "# Negociación de la indemnización",
+      "id": "form_negociar_0"
+    },
+    {
+      "label": "¿Se alcanza un acuerdo?",
+      "type": "radio",
+      "key": "hayAcuerdo",
+      "values": [
+        {
+          "label": "Sí",
+          "value": "SI"
+        },
+        {
+          "label": "No",
+          "value": "NO"
+        }
+      ],
+      "validate": {
+        "required": true
+      },
+      "id": "form_negociar_1"
+    },
+    {
+      "label": "Importe acordado (€)",
+      "type": "number",
+      "key": "importeAcordado",
+      "validate": {
+        "required": false,
+        "min": 0
+      },
+      "conditional": {
+        "hide": "=hayAcuerdo != \"SI\""
+      },
+      "id": "form_negociar_2"
+    }
+  ],
+  "type": "default",
+  "id": "form_negociar",
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.x"
+  },
+  "schemaVersion": 16
+}

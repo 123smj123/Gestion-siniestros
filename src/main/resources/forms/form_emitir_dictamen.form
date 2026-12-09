@@ -1,0 +1,47 @@
+{
+  "components": [
+    {
+      "type": "text",
+      "text": "# Dictamen antifraude",
+      "id": "form_emitir_dictamen_0"
+    },
+    {
+      "label": "¿Se confirma el fraude?",
+      "type": "radio",
+      "key": "fraudeConfirmado",
+      "values": [
+        {
+          "label": "Sí",
+          "value": "SI"
+        },
+        {
+          "label": "No",
+          "value": "NO"
+        }
+      ],
+      "validate": {
+        "required": true
+      },
+      "id": "form_emitir_dictamen_1"
+    },
+    {
+      "label": "Dictamen",
+      "type": "textarea",
+      "key": "dictamen",
+      "validate": {
+        "required": true,
+        "minLength": 10
+      },
+      "id": "form_emitir_dictamen_2"
+    }
+  ],
+  "type": "default",
+  "id": "form_emitir_dictamen",
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.x"
+  },
+  "schemaVersion": 16
+}

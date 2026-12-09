@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:camunda="http://camunda.org/schema/1.0/dmn" id="Definitions_Decision_Cobertura" name="Cobertura del siniestro" namespace="http://camunda.org/schema/1.0/dmn">
+  <decision id="Decision_Cobertura" name="Cobertura del siniestro" camunda:historyTimeToLive="P30D">
+    <decisionTable id="DT_Decision_Cobertura" hitPolicy="FIRST">
+      <input id="In_Decision_Cobertura_0" label="Póliza vigente"><inputExpression id="InE_Decision_Cobertura_0" typeRef="string"><text>vigente</text></inputExpression></input>
+      <input id="In_Decision_Cobertura_1" label="Tipo de cobertura"><inputExpression id="InE_Decision_Cobertura_1" typeRef="string"><text>tipoCobertura</text></inputExpression></input>
+      <input id="In_Decision_Cobertura_2" label="Tipo de siniestro"><inputExpression id="InE_Decision_Cobertura_2" typeRef="string"><text>tipoSiniestro</text></inputExpression></input>
+      <output id="Out_Decision_Cobertura" label="cubierto" name="cubierto" typeRef="boolean" />
+      <rule id="R_Decision_Cobertura_0"><inputEntry id="IE_Decision_Cobertura_0_0"><text>"NO"</text></inputEntry><inputEntry id="IE_Decision_Cobertura_0_1"><text>-</text></inputEntry><inputEntry id="IE_Decision_Cobertura_0_2"><text>-</text></inputEntry><outputEntry id="OE_Decision_Cobertura_0"><text>false</text></outputEntry></rule>
+      <rule id="R_Decision_Cobertura_1"><inputEntry id="IE_Decision_Cobertura_1_0"><text>-</text></inputEntry><inputEntry id="IE_Decision_Cobertura_1_1"><text>"TODO_RIESGO"</text></inputEntry><inputEntry id="IE_Decision_Cobertura_1_2"><text>-</text></inputEntry><outputEntry id="OE_Decision_Cobertura_1"><text>true</text></outputEntry></rule>
+      <rule id="R_Decision_Cobertura_2"><inputEntry id="IE_Decision_Cobertura_2_0"><text>-</text></inputEntry><inputEntry id="IE_Decision_Cobertura_2_1"><text>"TERCEROS_AMPLIADO"</text></inputEntry><inputEntry id="IE_Decision_Cobertura_2_2"><text>"COLISION","ATROPELLO","ROBO","INCENDIO"</text></inputEntry><outputEntry id="OE_Decision_Cobertura_2"><text>true</text></outputEntry></rule>
+      <rule id="R_Decision_Cobertura_3"><inputEntry id="IE_Decision_Cobertura_3_0"><text>-</text></inputEntry><inputEntry id="IE_Decision_Cobertura_3_1"><text>"TERCEROS"</text></inputEntry><inputEntry id="IE_Decision_Cobertura_3_2"><text>"COLISION","ATROPELLO"</text></inputEntry><outputEntry id="OE_Decision_Cobertura_3"><text>true</text></outputEntry></rule>
+      <rule id="R_Decision_Cobertura_4"><inputEntry id="IE_Decision_Cobertura_4_0"><text>-</text></inputEntry><inputEntry id="IE_Decision_Cobertura_4_1"><text>-</text></inputEntry><inputEntry id="IE_Decision_Cobertura_4_2"><text>-</text></inputEntry><outputEntry id="OE_Decision_Cobertura_4"><text>false</text></outputEntry></rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI><dmndi:DMNDiagram id="DMNDiagram_Decision_Cobertura"><dmndi:DMNShape id="DMNShape_Decision_Cobertura" dmnElementRef="Decision_Cobertura"><dc:Bounds height="80" width="180" x="150" y="80" /></dmndi:DMNShape></dmndi:DMNDiagram></dmndi:DMNDI>
+</definitions>

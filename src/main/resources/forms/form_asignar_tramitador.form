@@ -1,0 +1,45 @@
+{
+  "components": [
+    {
+      "text": "# Asignar tramitador",
+      "type": "text",
+      "layout": {
+        "row": "Row_0hpovl4",
+        "columns": null
+      },
+      "id": "Field_0smkgeb"
+    },
+    {
+      "label": "Seleccione al tramitador asignado:",
+      "values": [
+        {
+          "label": "Paco García",
+          "value": "tramitacion1"
+        },
+        {
+          "label": "Juan Iglesias",
+          "value": "tramitacion2"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_0xy3k0t",
+        "columns": null
+      },
+      "id": "Field_11vrnzs",
+      "key": "tramitador",
+      "validate": {
+        "required": true
+      }
+    }
+  ],
+  "type": "default",
+  "id": "form_asignar_tramitador",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.53.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

@@ -1,0 +1,28 @@
+{
+  "components": [
+    {
+      "type": "text",
+      "text": "# Reunir pruebas de fraude",
+      "id": "form_reunir_pruebas_0"
+    },
+    {
+      "label": "Pruebas recopiladas",
+      "type": "textarea",
+      "key": "pruebas",
+      "validate": {
+        "required": true,
+        "minLength": 10
+      },
+      "id": "form_reunir_pruebas_1"
+    }
+  ],
+  "type": "default",
+  "id": "form_reunir_pruebas",
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.x"
+  },
+  "schemaVersion": 16
+}

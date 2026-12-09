@@ -1,0 +1,37 @@
+{
+  "components": [
+    {
+      "type": "text",
+      "text": "# Ejecutar sentencia",
+      "id": "form_judicial_sentencia_0"
+    },
+    {
+      "label": "Importe fijado por la sentencia (€)",
+      "type": "number",
+      "key": "importeSentencia",
+      "validate": {
+        "required": true,
+        "min": 0
+      },
+      "id": "form_judicial_sentencia_1"
+    },
+    {
+      "label": "Referencia de la sentencia",
+      "type": "textfield",
+      "key": "referenciaSentencia",
+      "validate": {
+        "required": true
+      },
+      "id": "form_judicial_sentencia_2"
+    }
+  ],
+  "type": "default",
+  "id": "form_judicial_sentencia",
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.x"
+  },
+  "schemaVersion": 16
+}

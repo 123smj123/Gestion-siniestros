@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "type": "text",
+      "text": "# Valoración médica del lesionado",
+      "id": "form_valorar_lesiones_0"
+    },
+    {
+      "label": "Importe de la lesión (€)",
+      "type": "number",
+      "key": "importeLesion",
+      "validate": {
+        "required": true,
+        "min": 0
+      },
+      "id": "form_valorar_lesiones_1"
+    },
+    {
+      "label": "Valoración médica",
+      "type": "textarea",
+      "key": "valoracionMedica",
+      "validate": {
+        "required": true,
+        "minLength": 10
+      },
+      "id": "form_valorar_lesiones_2"
+    }
+  ],
+  "type": "default",
+  "id": "form_valorar_lesiones",
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.x"
+  },
+  "schemaVersion": 16
+}

@@ -1,0 +1,46 @@
+{
+  "components": [
+    {
+      "type": "text",
+      "text": "# Peritación presencial",
+      "id": "form_peritar_vehiculo_0"
+    },
+    {
+      "label": "¿Vehículo localizado?",
+      "type": "radio",
+      "key": "vehiculoLocalizado",
+      "values": [
+        {
+          "label": "Sí",
+          "value": "SI"
+        },
+        {
+          "label": "No",
+          "value": "NO"
+        }
+      ],
+      "validate": {
+        "required": true
+      },
+      "id": "form_peritar_vehiculo_1"
+    },
+    {
+      "label": "Observaciones",
+      "type": "textarea",
+      "key": "observacionesPeritaje",
+      "validate": {
+        "required": false
+      },
+      "id": "form_peritar_vehiculo_2"
+    }
+  ],
+  "type": "default",
+  "id": "form_peritar_vehiculo",
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.x"
+  },
+  "schemaVersion": 16
+}

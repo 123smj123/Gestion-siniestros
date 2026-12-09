@@ -1,0 +1,28 @@
+{
+  "components": [
+    {
+      "type": "text",
+      "text": "# Peritación a distancia (daños leves)",
+      "id": "form_peritar_distancia_0"
+    },
+    {
+      "label": "Valoración a partir de fotografías",
+      "type": "textarea",
+      "key": "observacionesPeritaje",
+      "validate": {
+        "required": true,
+        "minLength": 10
+      },
+      "id": "form_peritar_distancia_1"
+    }
+  ],
+  "type": "default",
+  "id": "form_peritar_distancia",
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.x"
+  },
+  "schemaVersion": 16
+}

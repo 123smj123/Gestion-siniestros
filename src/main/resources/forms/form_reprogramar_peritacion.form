@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "type": "text",
+      "text": "# Reprogramar peritación\nEl vehículo no era localizable.",
+      "id": "form_reprogramar_peritacion_0"
+    },
+    {
+      "label": "Nueva fecha de peritación",
+      "type": "datetime",
+      "subtype": "date",
+      "dateLabel": "Nueva fecha de peritación",
+      "key": "nuevaFechaPeritacion",
+      "validate": {
+        "required": true
+      },
+      "id": "form_reprogramar_peritacion_1"
+    },
+    {
+      "label": "Contacto / ubicación",
+      "type": "textfield",
+      "key": "contactoTaller",
+      "validate": {
+        "required": false
+      },
+      "id": "form_reprogramar_peritacion_2"
+    }
+  ],
+  "type": "default",
+  "id": "form_reprogramar_peritacion",
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.x"
+  },
+  "schemaVersion": 16
+}

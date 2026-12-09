@@ -1,0 +1,91 @@
+{
+  "components": [
+    {
+      "type": "text",
+      "text": "# Clasificación de daños",
+      "id": "form_clasificar_danos_0"
+    },
+    {
+      "label": "¿Hay daños materiales?",
+      "type": "radio",
+      "key": "danosMateriales",
+      "values": [
+        {
+          "label": "Sí",
+          "value": "SI"
+        },
+        {
+          "label": "No",
+          "value": "NO"
+        }
+      ],
+      "validate": {
+        "required": true
+      },
+      "id": "form_clasificar_danos_1"
+    },
+    {
+      "label": "¿Hay daños personales?",
+      "type": "radio",
+      "key": "danosPersonales",
+      "values": [
+        {
+          "label": "Sí",
+          "value": "SI"
+        },
+        {
+          "label": "No",
+          "value": "NO"
+        }
+      ],
+      "validate": {
+        "required": true
+      },
+      "id": "form_clasificar_danos_2"
+    },
+    {
+      "label": "Gravedad de los daños materiales",
+      "type": "select",
+      "key": "gravedad",
+      "values": [
+        {
+          "label": "Grave",
+          "value": "GRAVE"
+        },
+        {
+          "label": "Leve",
+          "value": "LEVE"
+        }
+      ],
+      "validate": {
+        "required": true
+      },
+      "conditional": {
+        "hide": "=danosMateriales != \"SI\""
+      },
+      "id": "form_clasificar_danos_3"
+    },
+    {
+      "label": "Número de lesionados",
+      "type": "number",
+      "key": "numLesionados",
+      "validate": {
+        "required": true,
+        "min": 1
+      },
+      "conditional": {
+        "hide": "=danosPersonales != \"SI\""
+      },
+      "id": "form_clasificar_danos_4"
+    }
+  ],
+  "type": "default",
+  "id": "form_clasificar_danos",
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.x"
+  },
+  "schemaVersion": 16
+}

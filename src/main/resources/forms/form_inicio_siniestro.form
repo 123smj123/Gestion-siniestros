@@ -1,0 +1,120 @@
+{
+  "components": [
+    {
+      "type": "text",
+      "text": "# Comunicación de siniestro",
+      "id": "form_inicio_siniestro_0"
+    },
+    {
+      "label": "Número de póliza",
+      "type": "textfield",
+      "key": "numeroPoliza",
+      "validate": {
+        "required": true,
+        "pattern": "^POL-\\d{4,8}$"
+      },
+      "id": "form_inicio_siniestro_1"
+    },
+    {
+      "label": "Matrícula",
+      "type": "textfield",
+      "key": "matricula",
+      "validate": {
+        "required": true,
+        "pattern": "^\\d{4}\\s?[A-Z]{3}$"
+      },
+      "id": "form_inicio_siniestro_2"
+    },
+    {
+      "label": "Tipo de siniestro",
+      "type": "select",
+      "key": "tipoSiniestro",
+      "values": [
+        {
+          "label": "Colisión",
+          "value": "COLISION"
+        },
+        {
+          "label": "Atropello",
+          "value": "ATROPELLO"
+        },
+        {
+          "label": "Robo",
+          "value": "ROBO"
+        },
+        {
+          "label": "Incendio",
+          "value": "INCENDIO"
+        },
+        {
+          "label": "Lunas",
+          "value": "LUNAS"
+        }
+      ],
+      "validate": {
+        "required": true
+      },
+      "id": "form_inicio_siniestro_3"
+    },
+    {
+      "label": "Fecha del siniestro",
+      "type": "datetime",
+      "subtype": "date",
+      "dateLabel": "Fecha del siniestro",
+      "key": "fechaSiniestro",
+      "validate": {
+        "required": true
+      },
+      "id": "form_inicio_siniestro_4"
+    },
+    {
+      "label": "Descripción de lo ocurrido",
+      "type": "textarea",
+      "key": "descripcion",
+      "validate": {
+        "required": true,
+        "minLength": 20
+      },
+      "id": "form_inicio_siniestro_5"
+    },
+    {
+      "label": "Importe estimado de los daños (€)",
+      "type": "number",
+      "key": "importeEstimado",
+      "validate": {
+        "required": true,
+        "min": 0
+      },
+      "id": "form_inicio_siniestro_6"
+    },
+    {
+      "label": "Email del asegurado",
+      "type": "textfield",
+      "key": "emailAsegurado",
+      "validate": {
+        "required": true,
+        "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+      },
+      "id": "form_inicio_siniestro_7"
+    },
+    {
+      "label": "Email del taller",
+      "type": "textfield",
+      "key": "emailTaller",
+      "validate": {
+        "required": true,
+        "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+      },
+      "id": "form_inicio_siniestro_8"
+    }
+  ],
+  "type": "default",
+  "id": "form_inicio_siniestro",
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.x"
+  },
+  "schemaVersion": 16
+}

@@ -1,0 +1,48 @@
+{
+  "components": [
+    {
+      "type": "text",
+      "text": "# Informe pericial",
+      "id": "form_informe_pericial_0"
+    },
+    {
+      "label": "Coste de reparación (€)",
+      "type": "number",
+      "key": "costeReparacion",
+      "validate": {
+        "required": true,
+        "min": 0
+      },
+      "id": "form_informe_pericial_1"
+    },
+    {
+      "label": "Valor venal del vehículo (€)",
+      "type": "number",
+      "key": "valorVehiculo",
+      "validate": {
+        "required": true,
+        "min": 1
+      },
+      "id": "form_informe_pericial_2"
+    },
+    {
+      "label": "Conclusiones del informe",
+      "type": "textarea",
+      "key": "informePericial",
+      "validate": {
+        "required": true,
+        "minLength": 10
+      },
+      "id": "form_informe_pericial_3"
+    }
+  ],
+  "type": "default",
+  "id": "form_informe_pericial",
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.x"
+  },
+  "schemaVersion": 16
+}

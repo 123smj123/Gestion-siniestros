@@ -1,0 +1,38 @@
+{
+  "components": [
+    {
+      "type": "text",
+      "text": "# Reclamación a la aseguradora contraria",
+      "id": "form_reclamacion_tercero_0"
+    },
+    {
+      "label": "Email de la aseguradora contraria",
+      "type": "textfield",
+      "key": "emailAseguradoraContraria",
+      "validate": {
+        "required": true,
+        "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+      },
+      "id": "form_reclamacion_tercero_1"
+    },
+    {
+      "label": "Texto de la reclamación",
+      "type": "textarea",
+      "key": "textoReclamacion",
+      "validate": {
+        "required": true,
+        "minLength": 20
+      },
+      "id": "form_reclamacion_tercero_2"
+    }
+  ],
+  "type": "default",
+  "id": "form_reclamacion_tercero",
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.x"
+  },
+  "schemaVersion": 16
+}

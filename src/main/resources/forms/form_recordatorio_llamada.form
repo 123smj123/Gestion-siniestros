@@ -1,0 +1,28 @@
+{
+  "components": [
+    {
+      "type": "text",
+      "text": "# Recordatorio telefónico\nLlame al asegurado para reclamar la documentación pendiente.",
+      "id": "form_recordatorio_llamada_0"
+    },
+    {
+      "label": "Resultado de la llamada",
+      "type": "textarea",
+      "key": "resultadoLlamada",
+      "validate": {
+        "required": true,
+        "minLength": 5
+      },
+      "id": "form_recordatorio_llamada_1"
+    }
+  ],
+  "type": "default",
+  "id": "form_recordatorio_llamada",
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.x"
+  },
+  "schemaVersion": 16
+}
