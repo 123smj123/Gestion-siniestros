@@ -667,7 +667,7 @@
     <bpmn:sequenceFlow id="Flow_0a7mqjo" sourceRef="Activity_0ib6l0z" targetRef="Gateway_0xbzl0o" />
     <bpmn:sequenceFlow id="Flow_1hpn2ee" sourceRef="Event_0pbjfip" targetRef="Gateway_007b9y5" />
     <bpmn:sequenceFlow id="Flow_0kdo3h8" sourceRef="Activity_0ete68j" targetRef="Activity_07whgla" />
-    <bpmn:userTask id="Activity_0ete68j" name="Recibir factura (taller)" camunda:formRef="form_recibir_factura" camunda:formRefBinding="latest">
+    <bpmn:userTask id="Activity_0ete68j" name="Recibir factura (taller)" camunda:formRef="form_recibir_factura" camunda:formRefBinding="latest" camunda:candidateGroups="pagos">
       <bpmn:incoming>Flow_1vd0vk4</bpmn:incoming>
       <bpmn:outgoing>Flow_0kdo3h8</bpmn:outgoing>
     </bpmn:userTask>
@@ -724,21 +724,6 @@
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_1fd2u3m_di" bpmnElement="Gateway_1fd2u3m" isMarkerVisible="true">
         <dc:Bounds x="1278" y="163" width="50" height="50" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_09e8u9v_di" bpmnElement="Activity_05arsem">
-        <dc:Bounds x="1780" y="268" width="100" height="80" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_15d5ebz_di" bpmnElement="Activity_1qzrz0e">
-        <dc:Bounds x="2130" y="268" width="100" height="80" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1lp3lyb_di" bpmnElement="Activity_0ib6l0z">
-        <dc:Bounds x="4180" y="228" width="100" height="80" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_0745j1x_di" bpmnElement="Activity_0ete68j">
-        <dc:Bounds x="5540" y="1672" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_0xeu43v_di" bpmnElement="Activity_1li7ing">
         <dc:Bounds x="4789" y="1318" width="100" height="80" />
@@ -983,16 +968,25 @@
       <bpmndi:BPMNShape id="Activity_0xmhulm_di" bpmnElement="Activity_0jqngu3">
         <dc:Bounds x="1143" y="268" width="100" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Event_066ng8q_di" bpmnElement="Event_105jb5i">
-        <dc:Bounds x="621" y="330" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="537" y="363" width="84" height="14" />
-        </bpmndi:BPMNLabel>
+      <bpmndi:BPMNShape id="Activity_09e8u9v_di" bpmnElement="Activity_05arsem">
+        <dc:Bounds x="1780" y="268" width="100" height="80" />
+        <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Event_0we83kp_di" bpmnElement="Event_0e74400">
-        <dc:Bounds x="1862" y="262" width="36" height="36" />
+      <bpmndi:BPMNShape id="Activity_15d5ebz_di" bpmnElement="Activity_1qzrz0e">
+        <dc:Bounds x="2130" y="268" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1lp3lyb_di" bpmnElement="Activity_0ib6l0z">
+        <dc:Bounds x="4180" y="228" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0745j1x_di" bpmnElement="Activity_0ete68j">
+        <dc:Bounds x="5540" y="1672" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1f1n9mn_di" bpmnElement="Event_0pbjfip">
+        <dc:Bounds x="4212" y="210" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1865" y="240" width="30" height="14" />
+          <dc:Bounds x="4175" y="168" width="49" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_17dlgz4_di" bpmnElement="Event_0tir4im">
@@ -1001,10 +995,16 @@
           <dc:Bounds x="2235" y="333" width="30" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Event_1f1n9mn_di" bpmnElement="Event_0pbjfip">
-        <dc:Bounds x="4212" y="210" width="36" height="36" />
+      <bpmndi:BPMNShape id="Event_0we83kp_di" bpmnElement="Event_0e74400">
+        <dc:Bounds x="1862" y="262" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="4175" y="168" width="49" height="40" />
+          <dc:Bounds x="1865" y="240" width="30" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_066ng8q_di" bpmnElement="Event_105jb5i">
+        <dc:Bounds x="621" y="330" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="537" y="363" width="84" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_14a6xow_di" bpmnElement="Flow_14a6xow">

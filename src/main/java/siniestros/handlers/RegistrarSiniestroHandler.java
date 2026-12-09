@@ -44,9 +44,9 @@ public class RegistrarSiniestroHandler implements ExternalTaskHandler {
 			Map<String, Object> variables = new HashMap<>();
 			
 			variables.put("siniestroRegistrado", true);
-			variables.put(VariablesProceso.PLAZO_FIN_DOCUMENTACION, "PT1M");
-			variables.put(VariablesProceso.PLAZO_RECORDATORIO, "PT1M");
-			variables.put(VariablesProceso.PLAZO_RESPUESTA, "PT1M");
+			variables.put(VariablesProceso.PLAZO_FIN_DOCUMENTACION, "PT1M"); //Cambiar en producción, 7 días
+			variables.put(VariablesProceso.PLAZO_RECORDATORIO, "PT1M"); //8 días
+			variables.put(VariablesProceso.PLAZO_RESPUESTA, "PT1M"); //5 días
 			
 			externalTaskService.complete(
 					externalTask,
