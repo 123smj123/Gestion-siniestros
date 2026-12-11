@@ -50,6 +50,7 @@ public class VariablesProceso {
     public static final String INFORME_PERICIAL = "informePericial";
     public static final String REPARABLE = "reparable";
     public static final String IMPORTE_LESION = "importeLesion";
+    public static final String TOTAL_LESIONES = "totalLesiones";
     public static final String VALORACION_MEDICA = "valoracionMedica";
 
     //Judicial

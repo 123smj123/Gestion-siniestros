@@ -164,6 +164,12 @@
       <bpmn:outgoing>Flow_0klv0dp</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:userTask id="Activity_09fqomd" name="Emitir orden de pago" camunda:formRef="form_orden_pago" camunda:formRefBinding="latest" camunda:candidateGroups="pagos">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="importePago">${execution.getVariable('importeSentencia') != null ? execution.getVariable('importeSentencia') : (execution.getVariable('importeAcordado') != null ? execution.getVariable('importeAcordado') : execution.getVariable('importePropuesta'))}</camunda:inputParameter>
+          <camunda:outputParameter name="importePago">${importePago}</camunda:outputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_0klv0dp</bpmn:incoming>
       <bpmn:outgoing>Flow_043djdu</bpmn:outgoing>
     </bpmn:userTask>
@@ -300,9 +306,12 @@
       <bpmn:outgoing>Flow_rep2</bpmn:outgoing>
     </bpmn:businessRuleTask>
     <bpmn:userTask id="Activity_0dkpxem" name="Valorar lesiones de cada lesionado" camunda:formRef="form_valorar_lesiones" camunda:formRefBinding="latest" camunda:candidateGroups="serviciosMedicos">
+      <bpmn:extensionElements>
+        <camunda:taskListener expression="${task.setVariable(&#39;totalLesiones&#39;, (empty task.getVariable(&#39;totalLesiones&#39;) ? 0 : task.getVariable(&#39;totalLesiones&#39;)) + task.getVariable(&#39;importeLesion&#39;))}" event="complete" id="sumarImporteLesionados" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_0mec1rg</bpmn:incoming>
       <bpmn:outgoing>Flow_1295s2m</bpmn:outgoing>
-      <bpmn:multiInstanceLoopCharacteristics>
+      <bpmn:multiInstanceLoopCharacteristics isSequential="true">
         <bpmn:loopCardinality xsi:type="bpmn:tFormalExpression">${numLesionados}</bpmn:loopCardinality>
       </bpmn:multiInstanceLoopCharacteristics>
     </bpmn:userTask>
@@ -793,7 +802,7 @@
       <bpmndi:BPMNShape id="Gateway_0zidda6_di" bpmnElement="Gateway_0zidda6" isMarkerVisible="true">
         <dc:Bounds x="3307" y="880" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="3227" y="940" width="53" height="27" />
+          <dc:Bounds x="3305" y="940" width="53" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_00lcche_di" bpmnElement="Gateway_00lcche" isMarkerVisible="true">

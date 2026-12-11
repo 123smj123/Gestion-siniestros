@@ -36,7 +36,10 @@
         "required": true,
         "min": 1
       },
-      "id": "form_orden_pago_2"
+      "id": "form_orden_pago_2",
+      "readonly": true,
+      "serializeToString": false,
+      "properties": {}
     }
   ],
   "type": "default",

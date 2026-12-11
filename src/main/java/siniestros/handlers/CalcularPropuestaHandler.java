@@ -17,11 +17,11 @@ public class CalcularPropuestaHandler implements ExternalTaskHandler {
 		try {
 			String danosMateriales = VariablesCamunda.getString(externalTask, VariablesProceso.DANOS_MATERIALES);
 			String danosPersonales = VariablesCamunda.getString(externalTask, VariablesProceso.DANOS_PERSONALES);
+			Double totalLesiones = VariablesCamunda.getDouble(externalTask, VariablesProceso.TOTAL_LESIONES);
 			Boolean reparable = VariablesCamunda.getBoolean(externalTask, VariablesProceso.REPARABLE);
 
 			Double costeReparacion = VariablesCamunda.getDouble(externalTask, VariablesProceso.COSTE_REPARACION);
 			Double indemnizacionPerdidaTotal = VariablesCamunda.getDouble(externalTask, "indemnizacionPerdidaTotal");
-			Double importeLesion = VariablesCamunda.getDouble(externalTask, VariablesProceso.IMPORTE_LESION);
 
 			double totalMateriales = 0.0;
 			if ("SI".equalsIgnoreCase(danosMateriales)) {
@@ -33,8 +33,8 @@ public class CalcularPropuestaHandler implements ExternalTaskHandler {
 			}
 
 			double totalPersonales = 0.0;
-			if ("SI".equalsIgnoreCase(danosPersonales) && importeLesion != null) {
-				totalPersonales = importeLesion;
+			if ("SI".equalsIgnoreCase(danosPersonales) && totalLesiones != null) {
+				totalPersonales = totalLesiones;
 			}
 
 			double importePropuesta = totalMateriales + totalPersonales;
