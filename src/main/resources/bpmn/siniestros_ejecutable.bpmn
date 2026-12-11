@@ -166,7 +166,7 @@
     <bpmn:userTask id="Activity_09fqomd" name="Emitir orden de pago" camunda:formRef="form_orden_pago" camunda:formRefBinding="latest" camunda:candidateGroups="pagos">
       <bpmn:extensionElements>
         <camunda:inputOutput>
-          <camunda:inputParameter name="importePago">${execution.getVariable('importeSentencia') != null ? execution.getVariable('importeSentencia') : execution.getVariable('importeAcordado')}</camunda:inputParameter>
+          <camunda:inputParameter name="importePago">${execution.getVariable('importeSentencia') != null ? execution.getVariable('importeSentencia') : (execution.getVariable('importeAcordado') != null ? execution.getVariable('importeAcordado') : execution.getVariable('importePropuesta'))}</camunda:inputParameter>
           <camunda:outputParameter name="importePago">${importePago}</camunda:outputParameter>
         </camunda:inputOutput>
       </bpmn:extensionElements>

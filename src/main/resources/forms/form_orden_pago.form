@@ -39,7 +39,10 @@
       "id": "form_orden_pago_2",
       "readonly": true,
       "serializeToString": false,
-      "properties": {}
+      "properties": {},
+      "conditional": {
+        "hide": "=beneficiario=\"TALLER\""
+      }
     }
   ],
   "type": "default",

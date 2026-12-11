@@ -19,6 +19,15 @@
       "id": "Field_192r8z5"
     },
     {
+      "text": "##### Propuesta: {{importePropuesta}} €",
+      "type": "text",
+      "layout": {
+        "row": "Row_0s8f2l9",
+        "columns": null
+      },
+      "id": "Field_0bawln8"
+    },
+    {
       "label": "¿Acepta la propuesta?",
       "values": [
         {
