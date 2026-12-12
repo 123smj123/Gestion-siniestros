@@ -308,6 +308,10 @@
     <bpmn:userTask id="Activity_0dkpxem" name="Valorar lesiones de cada lesionado" camunda:formRef="form_valorar_lesiones" camunda:formRefBinding="latest" camunda:candidateGroups="serviciosMedicos">
       <bpmn:extensionElements>
         <camunda:taskListener expression="${task.setVariable(&#39;totalLesiones&#39;, (empty task.getVariable(&#39;totalLesiones&#39;) ? 0 : task.getVariable(&#39;totalLesiones&#39;)) + task.getVariable(&#39;importeLesion&#39;))}" event="complete" id="sumarImporteLesionados" />
+        <camunda:inputOutput>
+          <camunda:inputParameter name="importeLesion">${null}</camunda:inputParameter>
+          <camunda:inputParameter name="valoracionMedica">${null}</camunda:inputParameter>
+        </camunda:inputOutput>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0mec1rg</bpmn:incoming>
       <bpmn:outgoing>Flow_1295s2m</bpmn:outgoing>
