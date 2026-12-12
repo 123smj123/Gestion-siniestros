@@ -1,0 +1,77 @@
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: process-engine
+      POSTGRES_USER: camunda
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U camunda -d process-engine"]
+      interval: 10s
+      retries: 10
+
+  camunda:
+    image: cibseven/cibseven:latest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      DB_DRIVER: org.postgresql.Driver
+      DB_URL: jdbc:postgresql://db:5432/process-engine
+      DB_USERNAME: camunda
+      DB_PASSWORD: ${DB_PASSWORD}
+      AI_AGENT_ENABLED: "false"
+      TZ: Europe/Madrid
+
+  setup:
+    image: curlimages/curl:latest
+    depends_on:
+      - camunda
+    volumes:
+      - ./src/main/resources:/res:ro
+    working_dir: /res
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        API=http://camunda:8080/engine-rest
+        until curl -fs $$API/user/demo/profile >/dev/null; do sleep 5; done
+
+        json() { curl -s -H "Content-Type: application/json" "$$@"; }
+
+        for u in tramitacion1 tramitacion2; do
+          json -d "{\"profile\":{\"id\":\"$$u\",\"firstName\":\"$$u\",\"lastName\":\"demo\"},\"credentials\":{\"password\":\"demo\"}}" $$API/user/create
+        done
+
+        for g in tramitacion antifraude peritacion serviciosMedicos pagos asesoriaJuridica; do
+          json -d "{\"id\":\"$$g\",\"name\":\"$$g\",\"type\":\"WORKFLOW\"}" $$API/group/create
+          curl -s -X PUT $$API/group/$$g/members/demo
+        done
+        curl -s -X PUT $$API/group/tramitacion/members/tramitacion1
+        curl -s -X PUT $$API/group/tramitacion/members/tramitacion2
+
+        i=0
+        set --
+        for f in bpmn/*.bpmn dmn/*.dmn forms/*.form; do
+          i=$$((i+1))
+          set -- "$$@" -F "data$$i=@$$f"
+        done
+        curl -fsS -F deployment-name=siniestros -F enable-duplicate-filtering=true -F deploy-changed-only=true "$$@" $$API/deployment/create
+
+  worker:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    env_file: .env
+    volumes:
+      - ./.env:/app/.env:ro
+
+volumes:
+  db-data:
